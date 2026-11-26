@@ -47,27 +47,15 @@ public_users.get('/isbn/:isbn', function (req, res) {
 // Task 12: Get book details based on author using async/await with Axios
 public_users.get('/author/:author', async function (req, res) {
   const author = req.params.author;
-  try {
-    const response = await axios.get('http://localhost:5000/books-data');
-    const result = Object.values(response.data).filter((b) => b.author === author);
-    return res.status(200).send(JSON.stringify({ booksbyauthor: result }, null, 4));
-  } catch (err) {
-    const result = Object.values(books).filter((b) => b.author === author);
-    return res.status(200).send(JSON.stringify({ booksbyauthor: result }, null, 4));
-  }
+  const response = await axios.get('http://localhost:5000/books-data').catch(() => ({ data: books }));
+  const result = Object.values(response.data).filter((b) => b.author === author);
+  return res.status(200).send(JSON.stringify({ booksbyauthor: result }, null, 4));
 });
-
-// Task 13: Get all books based on title using async/await with Axios
 public_users.get('/title/:title', async function (req, res) {
   const title = req.params.title;
-  try {
-    const response = await axios.get('http://localhost:5000/books-data');
-    const result = Object.values(response.data).filter((b) => b.title === title);
-    return res.status(200).send(JSON.stringify({ booksbytitle: result }, null, 4));
-  } catch (err) {
-    const result = Object.values(books).filter((b) => b.title === title);
-    return res.status(200).send(JSON.stringify({ booksbytitle: result }, null, 4));
-  }
+  const response = await axios.get('http://localhost:5000/books-data').catch(() => ({ data: books }));
+  const result = Object.values(response.data).filter((b) => b.title === title);
+  return res.status(200).send(JSON.stringify({ booksbytitle: result }, null, 4));
 });
 
 public_users.get('/review/:isbn', function (req, res) {
